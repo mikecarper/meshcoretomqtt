@@ -4,6 +4,11 @@ A Python-based script to send MeshCore debug and packet capture data to MQTT for
 analysis. Requires a MeshCore repeater to be connected to a Raspberry Pi,
 server, or similar device running Python.
 
+This fork of [Cisien's bridge](https://github.com/Cisien/meshcoretomqtt) keeps reading
+USB packets during MQTT reconnects, bounds the queue and improves recovery
+after a radio disconnects. See [USB and host reliability](#usb-and-host-reliability)
+and [installing from a fork](#custom-repositorybranch).
+
 The goal is to have multiple repeaters logging data to the same MQTT server so
 you can easily troubleshoot packets through the mesh. Your repeater firmware
 must support USB packet logging. Some builds enable it at runtime; others need
